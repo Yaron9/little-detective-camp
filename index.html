@@ -1,0 +1,2119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14283a">
+<title>小侦探训练营</title>
+<style>
+:root {
+  --bg: #14283a;
+  --bg-deep: #0c1b28;
+  --gold: #f4d96b;
+  --gold-shadow: #b79628;
+  --paper: #f0f3ee;
+  --paper-alt: #dfe7e2;
+  --ink: #183040;
+  --ink-body: #2c4654;
+  --ink-muted: #456069;
+  --mint: #9fd8bc;
+  --mint-ink: #174f39;
+  --coral: #d96b5c;
+  --gap: 9px;
+  font-family: system-ui, -apple-system, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #f5f8f7;
+  background: var(--bg);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 85% 10%, #2f5469 0, transparent 42%),
+    radial-gradient(circle at 12% 88%, #1f3f52 0, transparent 38%),
+    var(--bg);
+  user-select: none;
+  -webkit-user-select: none;
+  overflow-x: hidden;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+button, input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.app {
+  max-width: 1060px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #ffffff26;
+  padding-bottom: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: clamp(16px, 4.3vw, 18px);
+  letter-spacing: .03em;
+  min-width: 0;
+  white-space: nowrap;
+}
+.brand-mark {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  background: var(--gold);
+  color: var(--bg);
+  border-radius: 9px;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  box-shadow: 0 3px 0 var(--gold-shadow);
+}
+.brand small {
+  color: #bfd0d3;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: .04em;
+  margin-left: 4px;
+}
+.sound-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.chip-btn {
+  border: 1px solid #ffffff3d;
+  background: #ffffff14;
+  color: #e4eeee;
+  border-radius: 999px;
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: transform .1s ease, background .15s ease, border-color .15s ease;
+}
+.chip-btn:active {
+  transform: translateY(1px) scale(.98);
+}
+.chip-btn[aria-pressed="true"] {
+  background: #f4d96b29;
+  border-color: var(--gold);
+  color: #fff9de;
+}
+.chip-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #88a0a8;
+}
+.chip-btn[aria-pressed="true"] .chip-dot {
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold);
+}
+.main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+}
+.home {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 32px;
+  width: 100%;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: .08em;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.home h1 {
+  font-size: clamp(34px, 7vw, 60px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: .01em;
+  margin: 10px 0 14px;
+}
+.home-lead, .intro {
+  font-size: clamp(15px, 3.8vw, 17px);
+  font-weight: 400;
+  line-height: 1.72;
+  letter-spacing: .01em;
+  color: #d6e4e5;
+  max-width: 32em;
+  margin: 0;
+}
+.primary, .secondary {
+  border: 0;
+  border-radius: 14px;
+  padding: 13px 22px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: .03em;
+  line-height: 1.3;
+  min-height: 52px;
+  transition: transform .1s ease, filter .15s ease;
+}
+.primary {
+  background: var(--gold);
+  color: var(--bg);
+  box-shadow: 0 4px 0 var(--gold-shadow);
+}
+.primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--gold-shadow);
+}
+.secondary {
+  background: #ffffff14;
+  color: #f5f8f7;
+  border: 1px solid #9ab3bb;
+}
+.secondary:active {
+  transform: translateY(2px);
+}
+.subtle-btn {
+  border: 1px solid #b5c6bf;
+  background: #fff;
+  color: var(--ink-body);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-weight: 600;
+  font-size: 15px;
+  min-height: 46px;
+}
+.subtle-btn:active {
+  transform: translateY(1px);
+}
+.save-btn {
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-weight: 700;
+  font-size: 15px;
+  min-height: 46px;
+}
+.save-btn:active {
+  transform: translateY(1px);
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.block-btn {
+  width: 100%;
+  margin-top: 16px;
+}
+.dossier {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 12px 0 var(--bg-deep);
+  border: 2px solid #d5dfd8;
+}
+.dossier-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.dossier-tag {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: .03em;
+}
+.stamp {
+  border: 2px solid var(--coral);
+  color: #b54d40;
+  padding: 2px 8px;
+  border-radius: 6px;
+  transform: rotate(4deg);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.dossier h2 {
+  font-size: clamp(20px, 5vw, 23px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .01em;
+  margin: 8px 0 6px;
+}
+.dossier p {
+  color: var(--ink-body);
+  line-height: 1.65;
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.best-banner {
+  background: var(--paper-alt);
+  border: 1px solid #c2d2ca;
+  border-radius: 12px;
+  padding: 10px 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-body);
+  margin-bottom: 10px;
+}
+.best-banner strong {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.case-list {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+.case-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 0;
+  border-top: 1px solid #c8d6d0;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.case-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.case-num {
+  flex-shrink: 0;
+  background: #d96b5c22;
+  color: #b04a3d;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.case-meta {
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  flex-shrink: 0;
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: #9cb4ba;
+  font-size: 13px;
+  line-height: 1.5;
+  gap: 6px 14px;
+}
+.panel {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.step {
+  background: #ffffff14;
+  border-radius: 999px;
+  padding: 6px 6px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #bdd0d3;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.step.active {
+  background: var(--gold);
+  color: var(--bg);
+  font-weight: 700;
+}
+.step.done {
+  background: #7bc4a438;
+  color: #def7ec;
+  border: 1px solid #7bc4a480;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.panel-title-wrap {
+  min-width: 0;
+  flex: 1;
+}
+.panel h1 {
+  font-size: clamp(24px, 5.2vw, 36px);
+  font-weight: 700;
+  margin: 4px 0 6px;
+  line-height: 1.22;
+  letter-spacing: .01em;
+}
+.muted {
+  color: #cde0e1;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.timer-box {
+  flex-shrink: 0;
+  background: #0f202f;
+  border: 1px solid #ffffff2e;
+  border-radius: 14px;
+  padding: 8px 13px;
+  text-align: right;
+  min-width: 92px;
+}
+.timer-box.urgent {
+  border-color: #f08a78;
+  background: #3b1e22;
+}
+.timer-label {
+  display: block;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #b8cdd2;
+  font-weight: 500;
+}
+.timer {
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.15;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.timer-box.urgent .timer {
+  color: #ff9c8b;
+}
+.time-bar {
+  height: 6px;
+  background: #ffffff22;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.time-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #7cd4ae, var(--gold));
+  border-radius: 999px;
+  transition: width .3s linear;
+}
+.time-fill.urgent {
+  background: #ef7c6c;
+}
+.surface {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: clamp(16px, 4vw, 28px);
+  box-shadow: 0 10px 0 var(--bg-deep);
+}
+.surface h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.surface p {
+  color: var(--ink-body);
+  font-size: 15px;
+  line-height: 1.72;
+  margin: 8px 0;
+}
+.rule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 6px 0 14px;
+}
+.rule-card {
+  background: var(--paper-alt);
+  border-radius: 12px;
+  padding: 13px 14px;
+}
+.rule-card strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.rule-card span {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-body);
+  line-height: 1.62;
+}
+.rule-note {
+  background: #e4ece7;
+  border-left: 4px solid #3c6e78;
+  border-radius: 8px;
+  padding: 10px 13px;
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--ink-body);
+}
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: var(--paper-alt);
+  border-radius: 12px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+}
+.status {
+  min-width: 0;
+  min-height: 22px;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.badge-pill {
+  flex-shrink: 0;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.badge-pill.gold {
+  background: #96630c;
+  color: #fff9df;
+}
+.grid {
+  display: grid;
+  gap: var(--gap);
+  max-width: 460px;
+  margin: 6px auto 2px;
+}
+.g4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.g3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.tile {
+  border: 2px solid #c6d6cf;
+  border-radius: 13px;
+  min-height: 60px;
+  aspect-ratio: 1.06;
+  background: #fff;
+  color: var(--ink);
+  font-size: clamp(21px, 5.2vw, 30px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 0 #b8cac3;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: transform .1s ease, background .15s ease;
+}
+.tile:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b8cac3;
+}
+.tile.done {
+  background: var(--mint);
+  border-color: #82bf9f;
+  color: var(--mint-ink);
+  box-shadow: none;
+  transform: scale(.97);
+}
+.tile.wrong {
+  animation: shake .24s ease;
+  background: #fbe2de;
+  border-color: #df8b7f;
+}
+.tile.card {
+  background:
+    radial-gradient(circle at 50% 35%, #52838f 0, #38626d 75%);
+  border-color: #2d515b;
+  color: #f4d96b;
+  box-shadow: 0 4px 0 #24434c;
+}
+.tile.card.open {
+  background: #fff;
+  border-color: #9ab5ae;
+  box-shadow: 0 4px 0 #b8cac3;
+}
+.tile.card.done {
+  background: #bfe4d1;
+  border-color: #86bfa4;
+  box-shadow: none;
+}
+.tile.card[data-tone="0"].open, .tile.card[data-tone="0"].done { color: #c24b3d; }
+.tile.card[data-tone="1"].open, .tile.card[data-tone="1"].done { color: #25689b; }
+.tile.card[data-tone="2"].open, .tile.card[data-tone="2"].done { color: #2b7a52; }
+.tile.card[data-tone="3"].open, .tile.card[data-tone="3"].done { color: #8c4a9e; }
+.tile.card[data-tone="4"].open, .tile.card[data-tone="4"].done { color: #b86f14; }
+.tile.card[data-tone="5"].open, .tile.card[data-tone="5"].done { color: #1f6f78; }
+.question-card {
+  background: #fff;
+  border: 2px solid #c6d6cf;
+  border-radius: 14px;
+  padding: 18px 14px;
+  text-align: center;
+  margin: 8px 0 14px;
+}
+.question {
+  font-size: clamp(22px, 5.4vw, 32px);
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0;
+  letter-spacing: .02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.choice {
+  border: 2px solid #bfd0cb;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 13px;
+  min-height: 58px;
+  font-size: 21px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 0 #b8cac3;
+  transition: transform .1s ease, background .15s ease;
+}
+.choice:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b8cac3;
+}
+.choice.right {
+  background: var(--mint);
+  border-color: #6db393;
+  color: var(--mint-ink);
+  box-shadow: none;
+}
+.choice.wrong {
+  background: #f9dad5;
+  border-color: #d97a6c;
+  color: #8c2f23;
+  box-shadow: none;
+}
+.feedback-line {
+  min-height: 24px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink-body);
+  margin: 12px 0 0;
+}
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+}
+.result-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.result-score {
+  font-size: clamp(46px, 11vw, 68px);
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.result-score small {
+  font-size: clamp(18px, 4.5vw, 22px);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.record-popup {
+  background: linear-gradient(135deg, #fff5cc, #fce588);
+  border: 2px solid #d4a72c;
+  color: #4d3500;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 0 #d4a72c55;
+  animation: popIn .28s ease-out;
+}
+.record-popup strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.record-popup span {
+  display: block;
+  font-size: 13px;
+  color: #6a4d0b;
+  line-height: 1.45;
+}
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+.stat-box {
+  background: var(--paper-alt);
+  border-radius: 12px;
+  padding: 11px 8px;
+  text-align: center;
+  min-width: 0;
+}
+.stat-box span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.stat-box strong {
+  display: block;
+  font-size: clamp(15px, 4.3vw, 18px);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 4px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stat-box em {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+.score-item {
+  background: var(--paper-alt);
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+  min-width: 0;
+}
+.score-item > span {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.score-item strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 4px 0;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.score-item small {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.save-card {
+  background: #e3ece7;
+  border: 1px solid #bfd1c8;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 14px 0;
+}
+.save-card label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.name-input {
+  width: 100%;
+  min-width: 0;
+  border: 2px solid #b3c7be;
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  padding: 10px 12px;
+  font-size: 16px;
+  line-height: 1.4;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.save-actions {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.form-msg {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 7px 0 0;
+  color: #a63a2c;
+  font-weight: 600;
+}
+.storage-warn {
+  background: #fce6e2;
+  border: 1px solid #df9b90;
+  color: #822b1f;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 10px 0;
+  font-weight: 600;
+}
+.board-section {
+  margin-top: 14px;
+  border-top: 1px solid #cad8d2;
+  padding-top: 12px;
+}
+.board-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.board-title small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.rank-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.rank-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  background: var(--paper-alt);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 14px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.rank-row.highlight {
+  background: #f9ebc2;
+  border: 1px solid #d9b44a;
+}
+.rank-pos {
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+  font-size: 15px;
+}
+.rank-name {
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rank-score {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.rank-time {
+  font-size: 13px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.rank-empty {
+  font-size: 13px;
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 10px 6px;
+  background: var(--paper-alt);
+  border-radius: 10px;
+}
+.new-record {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.3;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.swap {
+  transition: transform 3.8s ease-in-out;
+  will-change: transform;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-5px); }
+  70% { transform: translateX(5px); }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(-6px) scale(.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 720px) {
+  .app { gap: 12px; }
+  .brand small { display: none; }
+  .chip-btn { padding: 6px 10px; font-size: 13px; min-height: 36px; }
+  .main { align-items: flex-start; padding: 2px 0; }
+  .home { grid-template-columns: 1fr; gap: 20px; }
+  .actions { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; width: 100%; margin-top: 18px; }
+  .primary, .secondary { padding: 12px 14px; font-size: 16px; }
+  .dossier { padding: 18px; }
+  .rule-grid { grid-template-columns: 1fr; }
+  .tile { min-height: 54px; aspect-ratio: 1.04; }
+  .score-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 400px) {
+  :root { --gap: 7px; }
+  .app {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .chip-btn { padding: 5px 9px; font-size: 12px; gap: 4px; }
+  .step { font-size: 11.5px; padding: 5px 3px; }
+  .steps { gap: 4px; }
+  .tile { min-height: 48px; }
+  .stat-box { padding: 9px 5px; }
+  .rank-row { grid-template-columns: 26px minmax(0, 1fr) auto auto; gap: 6px; padding: 7px 8px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swap, .time-fill, .tile, .choice, .primary, .secondary, .chip-btn, .record-popup {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* 统一信息层级：说明和状态不再缩成难读的小字。 */
+.eyebrow, .dossier-tag, .stamp, .case-num, .case-meta, .foot,
+.timer-label, .record-popup span, .stat-box span, .stat-box em,
+.score-item small, .form-msg, .storage-warn, .board-title small,
+.rank-time, .rank-empty, .new-record { font-size: 14px; line-height: 1.5; }
+.home-lead, .intro, .dossier p, .muted, .best-banner,
+.case-list li, .save-card label, .rank-row { font-size: 16px; line-height: 1.6; }
+.chip-btn { font-size: 14px; min-height: 44px; }
+.step { font-size: 14px; line-height: 1.4; }
+.home h1 { font-size: clamp(32px, 6vw, 52px); }
+@media (max-width: 400px) {
+  .top { flex-wrap: wrap; }
+  .sound-bar { margin-left: auto; }
+  .chip-btn { font-size: 14px; padding: 7px 9px; min-height: 44px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step { font-size: 14px; padding: 7px 4px; }
+  .rank-row { font-size: 14px; grid-template-columns: 26px minmax(0, 1fr) auto; }
+  .rank-time { grid-column: 2 / -1; text-align: right; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>小侦探训练营</span>
+      <small>观察 · 记忆 · 推理</small>
+    </div>
+    <div class="sound-bar" role="group" aria-label="声音开关">
+      <button type="button" class="chip-btn" id="bgm-btn" aria-pressed="true">
+        <span class="chip-dot" aria-hidden="true"></span>
+        <span id="bgm-label">音乐 开</span>
+      </button>
+      <button type="button" class="chip-btn" id="sfx-btn" aria-pressed="true">
+        <span class="chip-dot" aria-hidden="true"></span>
+        <span id="sfx-label">音效 开</span>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="main"></main>
+  <footer class="foot">
+    <span>侦探训练局 · 离线单机版</span>
+    <span>专注当下，享受发现</span>
+  </footer>
+</div>
+<script>
+(() => {
+  'use strict';
+
+  const main = document.querySelector('#main');
+  const bgmBtn = document.querySelector('#bgm-btn');
+  const sfxBtn = document.querySelector('#sfx-btn');
+  const bgmLabel = document.querySelector('#bgm-label');
+  const sfxLabel = document.querySelector('#sfx-label');
+
+  const STORAGE_RANK = 'detective_camp_rank_v1';
+  const STORAGE_LEVELS = 'detective_camp_levels_v1';
+  const STORAGE_AUDIO = 'detective_camp_audio_v2';
+  const LIMIT_MS = 60000;
+  const MAX_RANKS = 10;
+
+  const names = ['数字追踪', '线索配对', '密码破译', '移动线索'];
+  const shortNames = ['追踪', '配对', '破译', '移动'];
+  const tags = ['专注搜索', '位置记忆', '规律推理', '动态追踪'];
+  const desc = [
+    '按从小到大的顺序，找到 1 到 16。',
+    '翻开两张线索卡，找出全部 6 对。',
+    '观察规律，从四个选项中找出答案。',
+    '先记住卡片，再追踪移动后的线索，找出 3 对。'
+  ];
+  const tips = [
+    '点错不会扣分，继续寻找下一个目标数字。',
+    '两张相同的卡片会被收集；记住翻过的图案与颜色。',
+    '每局随机抽取 5 题，每题只能选择一次，答错后会提示正确答案。',
+    '先观察 3 秒，追踪卡片移动 4 秒，停下后开始 60 秒计时。'
+  ];
+  const totals = [16, 6, 5, 3];
+  const units = ['个', '对', '题', '对'];
+  const symbols = ['◆', '●', '▲', '✿', '★', '☾'];
+  const medals = ['🥇', '🥈', '🥉'];
+
+  // 18 道同难度、唯一正确答案的规律推理题库（每局随机抽 5 题并打乱选项）
+  const questionBank = [
+    ['2、4、6、8、？', ['9', '10', '11', '12'], '10'],
+    ['3、6、9、12、？', ['13', '14', '15', '16'], '15'],
+    ['5、10、15、20、？', ['22', '24', '25', '30'], '25'],
+    ['1、3、5、7、？', ['8', '9', '10', '11'], '9'],
+    ['20、17、14、11、？', ['7', '8', '9', '10'], '8'],
+    ['18、15、12、9、？', ['4', '5', '6', '7'], '6'],
+    ['10、8、6、4、？', ['0', '1', '2', '3'], '2'],
+    ['1、2、4、8、？', ['12', '14', '16', '18'], '16'],
+    ['3、6、12、24、？', ['36', '42', '48', '54'], '48'],
+    ['64、32、16、8、？', ['2', '4', '6', '0'], '4'],
+    ['1、4、9、16、？', ['20', '24', '25', '36'], '25'],
+    ['A → 1，B → 2，C → 3，D → ？', ['3', '4', '5', '6'], '4'],
+    ['Z → 26，Y → 25，X → ？', ['22', '23', '24', '25'], '24'],
+    ['1、2、4、7、11、？', ['14', '15', '16', '17'], '16'],
+    ['2、3、5、8、12、？', ['15', '16', '17', '18'], '17'],
+    ['1、1、2、3、5、？', ['6', '7', '8', '9'], '8'],
+    ['2、4、6、10、16、？', ['22', '24', '26', '28'], '26'],
+    ['(2, 6)、(3, 9)、(4, 12)、(5, ？)', ['13', '14', '15', '16'], '15']
+  ];
+
+  // 第四关 3×2 棋盘的 4 种无交点、无遮挡、无不动点双射置换（dest[i] 表示旧格位 i 移向的新格位）
+  const safePermutations = [
+    [1, 2, 5, 0, 3, 4], // 外圈顺时针轮转
+    [3, 0, 1, 4, 5, 2], // 外圈逆时针轮转
+    [1, 3, 5, 0, 2, 4], // 左右双三角顺旋
+    [3, 0, 4, 1, 5, 2]  // 左右双三角逆旋
+  ];
+
+  let lastNumberSig = '';
+  let lastPermIdx = -1;
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function normalizeName(raw) {
+    return String(raw || '').replace(/\s+/g, '');
+  }
+
+  /* ---------- 本地存储与排行榜（统一以已保存排行榜为准） ---------- */
+  let storageReadError = false;
+  let memoryLevels = [null, null, null, null];
+  let memoryAudio = { bgm: true, sfx: true };
+
+  function readStorage(key) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      storageReadError = false;
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      storageReadError = true;
+      return null;
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function sortRanks(list) {
+    return list
+      .map((item, idx) => ({ item, idx }))
+      .sort((a, b) => (b.item.score - a.item.score) || (a.item.ms - b.item.ms) || (a.idx - b.idx))
+      .map(x => x.item);
+  }
+
+  function getLeaderboard() {
+    const data = readStorage(STORAGE_RANK);
+    if (!Array.isArray(data)) return [];
+    const valid = data.filter(x =>
+      x &&
+      typeof x.name === 'string' &&
+      [...x.name].length >= 1 &&
+      [...x.name].length <= 12 &&
+      typeof x.score === 'number' &&
+      Number.isFinite(x.score) &&
+      typeof x.ms === 'number' &&
+      Number.isFinite(x.ms)
+    );
+    return sortRanks(valid).slice(0, MAX_RANKS);
+  }
+
+  function getTopBest() {
+    const board = getLeaderboard();
+    return board.length > 0 ? board[0] : null;
+  }
+
+  function isStrictlyBetterThanTop(score, ms, top) {
+    if (!top) return true; // 首次成绩视为新纪录
+    return score > top.score || (score === top.score && ms < top.ms);
+  }
+
+  function saveToLeaderboard(name, score, ms) {
+    const current = getLeaderboard();
+    const entry = { name, score, ms, id: Date.now() + '_' + Math.random().toString(36).slice(2, 6) };
+    const next = sortRanks([...current, entry]).slice(0, MAX_RANKS);
+    const ok = writeStorage(STORAGE_RANK, next);
+    return { ok, list: ok ? next : current, entryId: entry.id };
+  }
+
+  function getLevelBests() {
+    const saved = readStorage(STORAGE_LEVELS);
+    if (Array.isArray(saved) && saved.length === 4) {
+      memoryLevels = saved;
+    }
+    return memoryLevels;
+  }
+
+  function updateLevelBest(round, score, ms) {
+    const levels = getLevelBests();
+    const prev = levels[round];
+    const isNew = !prev || score > prev.score || (score === prev.score && ms < prev.ms);
+    if (isNew) {
+      levels[round] = { score, ms };
+      writeStorage(STORAGE_LEVELS, levels);
+    }
+    return { best: levels[round], isNew: Boolean(prev && isNew) };
+  }
+
+  function renderLeaderboardHTML(list, highlightId = '') {
+    if (!list.length) {
+      return '<div class="rank-empty" id="rank-empty">暂无历史成绩，完成四关即可登记上榜</div>';
+    }
+    return `<ol class="rank-list" id="rank-list">${list.map((item, idx) => {
+      const pos = idx < 3 ? medals[idx] : String(idx + 1);
+      const hi = highlightId && item.id === highlightId ? ' highlight' : '';
+      return `
+        <li class="rank-row${hi}">
+          <span class="rank-pos">${pos}</span>
+          <span class="rank-name">${escapeHTML(item.name)}</span>
+          <span class="rank-score">${item.score} 分</span>
+          <span class="rank-time">${fmtSec(item.ms)}</span>
+        </li>
+      `;
+    }).join('')}</ol>`;
+  }
+
+  /* ---------- 离线 Web Audio 合成器（独立背景音乐 + 音效） ---------- */
+  const savedAudio = readStorage(STORAGE_AUDIO);
+  const audioPrefs = Object.assign(memoryAudio, savedAudio && typeof savedAudio === 'object' ? savedAudio : {});
+  audioPrefs.bgm = Boolean(audioPrefs.bgm);
+  audioPrefs.sfx = Boolean(audioPrefs.sfx);
+
+  let audioCtx = null;
+  let bgmPlaying = false;
+  let bgmStep = 0;
+  let bgmNodes = [];
+
+  const bgmMelody = [
+    440, 0, 523.25, 659.25, 587.33, 0, 523.25, 493.88,
+    440, 0, 392.00, 440.00, 523.25, 0, 493.88, 392.00
+  ];
+  const bgmBass = [
+    110, 0, 164.81, 0, 146.83, 0, 164.81, 0,
+    110, 0, 130.81, 0, 146.83, 0, 164.81, 0
+  ];
+
+  function ensureAudio() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) {
+      try {
+        audioCtx = new Ctx();
+      } catch (_) {
+        return null;
+      }
+    }
+    if (audioCtx.state === 'suspended' && (audioPrefs.bgm || audioPrefs.sfx)) {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTone(freq, duration, type, gainPeak, delaySec = 0, slideTo = 0) {
+    try {
+      const ctx = ensureAudio();
+      if (!ctx || ctx.state !== 'running') return;
+      const t0 = ctx.currentTime + delaySec;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (slideTo > 0) {
+        osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + duration);
+      }
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(gainPeak, t0 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + duration + 0.02);
+    } catch (_) {}
+  }
+
+  function sfx(kind) {
+    if (!audioPrefs.sfx) return;
+    ensureAudio();
+    if (kind === 'tap') {
+      playTone(520, 0.05, 'triangle', 0.07, 0, 680);
+    } else if (kind === 'flip') {
+      playTone(360, 0.065, 'sine', 0.07, 0, 560);
+    } else if (kind === 'hit') {
+      playTone(587.33, 0.09, 'triangle', 0.09, 0);
+      playTone(880, 0.14, 'triangle', 0.09, 0.065);
+    } else if (kind === 'miss') {
+      playTone(250, 0.12, 'sine', 0.08, 0, 185);
+    } else if (kind === 'move') {
+      playTone(392, 0.09, 'sine', 0.06, 0);
+      playTone(523.25, 0.12, 'sine', 0.06, 0.09);
+    } else if (kind === 'win') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        playTone(f, 0.14, 'triangle', 0.085, i * 0.07);
+      });
+    } else if (kind === 'record') {
+      // 突破历史第一名专属庆典双声部号角音效
+      const fanfare = [523.25, 659.25, 783.99, 1046.5, 987.77, 1318.5];
+      fanfare.forEach((f, i) => {
+        playTone(f, i === 5 ? 0.28 : 0.13, 'triangle', 0.1, i * 0.075);
+        playTone(f * 0.5, i === 5 ? 0.28 : 0.13, 'sine', 0.05, i * 0.075);
+      });
+    }
+  }
+
+  function stopBgmNodes() {
+    bgmPlaying = false;
+    bgmNodes.forEach(node => {
+      try {
+        node.onended = null;
+        node.stop();
+      } catch (_) {}
+    });
+    bgmNodes = [];
+  }
+
+  function scheduleNextBgmBeat() {
+    if (!bgmPlaying || !audioPrefs.bgm || document.hidden) {
+      bgmPlaying = false;
+      return;
+    }
+    const ctx = ensureAudio();
+    if (!ctx || ctx.state !== 'running') {
+      bgmPlaying = false;
+      return;
+    }
+    const idx = bgmStep % bgmMelody.length;
+    bgmStep++;
+    const lead = bgmMelody[idx];
+    const bass = bgmBass[idx];
+    if (lead) playTone(lead, 0.19, 'triangle', 0.032, 0);
+    if (bass) playTone(bass, 0.24, 'sine', 0.036, 0);
+
+    const metro = ctx.createOscillator();
+    const silent = ctx.createGain();
+    silent.gain.value = 0;
+    metro.connect(silent);
+    silent.connect(ctx.destination);
+    const now = ctx.currentTime;
+    metro.start(now);
+    metro.stop(now + 0.26);
+    bgmNodes = [metro];
+    metro.onended = () => {
+      if (bgmPlaying) scheduleNextBgmBeat();
+    };
+  }
+
+  function syncBgmLoop() {
+    stopBgmNodes();
+    if (!audioPrefs.bgm || document.hidden) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    if (ctx.state === 'running') {
+      bgmPlaying = true;
+      scheduleNextBgmBeat();
+    } else {
+      ctx.resume().then(() => {
+        if (audioPrefs.bgm && !document.hidden && !bgmPlaying) {
+          bgmPlaying = true;
+          scheduleNextBgmBeat();
+        }
+      }).catch(() => {});
+    }
+  }
+
+  function renderAudioButtons() {
+    bgmBtn.setAttribute('aria-pressed', String(audioPrefs.bgm));
+    sfxBtn.setAttribute('aria-pressed', String(audioPrefs.sfx));
+    bgmLabel.textContent = audioPrefs.bgm ? '音乐 开' : '音乐 关';
+    sfxLabel.textContent = audioPrefs.sfx ? '音效 开' : '音效 关';
+  }
+
+  bgmBtn.addEventListener('click', () => {
+    audioPrefs.bgm = !audioPrefs.bgm;
+    writeStorage(STORAGE_AUDIO, audioPrefs);
+    renderAudioButtons();
+    syncBgmLoop();
+    sfx('tap');
+  });
+
+  sfxBtn.addEventListener('click', () => {
+    audioPrefs.sfx = !audioPrefs.sfx;
+    writeStorage(STORAGE_AUDIO, audioPrefs);
+    renderAudioButtons();
+    if (audioPrefs.sfx) sfx('tap');
+  });
+
+  document.addEventListener('pointerdown', () => {
+    if (audioPrefs.bgm || audioPrefs.sfx) {
+      ensureAudio();
+      if (audioPrefs.bgm && !bgmPlaying) syncBgmLoop();
+    }
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!audioCtx) return;
+    if (document.hidden) {
+      stopBgmNodes();
+      audioCtx.suspend().catch(() => {});
+    } else if (audioPrefs.bgm || audioPrefs.sfx) {
+      audioCtx.resume().then(() => {
+        if (audioPrefs.bgm && !bgmPlaying) syncBgmLoop();
+      }).catch(() => {});
+    }
+  });
+
+  renderAudioButtons();
+
+  /* ---------- 游戏核心状态与工具 ---------- */
+  let state = {};
+  let timers = [];
+
+  function later(fn, ms) {
+    const id = setTimeout(fn, ms);
+    timers.push(id);
+    return id;
+  }
+
+  function clear() {
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+
+  function shuffle(a) {
+    const copy = [...a];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function shuffleDistinct(a, prevSig) {
+    let next = shuffle(a);
+    if (a.length > 1 && next.join(',') === prevSig) {
+      next = shuffle(a);
+    }
+    return next;
+  }
+
+  function fmtSec(ms) {
+    return (Math.max(0, ms) / 1000).toFixed(1) + ' 秒';
+  }
+
+  function calcRoundScore(count, den, elapsedMs, completed) {
+    const progress = Math.floor((count * 20) / den);
+    const remMs = Math.max(0, LIMIT_MS - elapsedMs);
+    const speed = completed && remMs > 0 ? Math.min(5, Math.ceil(remMs / 12000)) : 0;
+    return { progress, speed, score: progress + speed };
+  }
+
+  function set(html) {
+    main.innerHTML = html;
+  }
+
+  function btn(id, fn) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.onclick = () => {
+        sfx('tap');
+        fn();
+      };
+    }
+  }
+
+  function renderSteps(activeRound) {
+    return `<div class="steps" aria-label="训练进度">${names.map((_, i) => {
+      const cls = i < activeRound ? 'step done' : i === activeRound ? 'step active' : 'step';
+      const txt = i < activeRound ? `0${i + 1} · ${state.scores[i]}分` : `0${i + 1} ${shortNames[i]}`;
+      return `<div class="${cls}">${txt}</div>`;
+    }).join('')}</div>`;
+  }
+
+  /* ---------- 页面视图 ---------- */
+  function home() {
+    clear();
+    state = {
+      scores: [0, 0, 0, 0],
+      details: [null, null, null, null],
+      timesMs: [0, 0, 0, 0],
+      round: 0
+    };
+    const board = getLeaderboard();
+    const top = board.length > 0 ? board[0] : null;
+    const levels = getLevelBests();
+    const bestSummary = top
+      ? `<strong>${escapeHTML(top.name)} · ${top.score} 分 · ${fmtSec(top.ms)}</strong>`
+      : '<strong>暂无记录</strong>';
+
+    set(`
+      <section class="home">
+        <div>
+          <div class="eyebrow">✦ 一份给好奇心的挑战书</div>
+          <h1>小侦探<br>训练营<span style="color:#f4d96b">.</span></h1>
+          <p class="home-lead">每局全新随机线索。用你的观察、记忆和推理完成四项训练，冲击本机排行榜榜首。</p>
+          <div class="actions">
+            <button type="button" class="primary" id="start">开始训练</button>
+            <button type="button" class="secondary" id="rules">玩法说明</button>
+          </div>
+        </div>
+        <aside class="dossier">
+          <div class="dossier-head">
+            <span class="dossier-tag">训练任务 · 4 项</span>
+            <span class="stamp">机密档案</span>
+          </div>
+          <h2>你的侦探档案</h2>
+          <p>进度最高 20 分，完成后按剩余时间奖励最高 5 分。</p>
+          <div class="best-banner" id="home-best">
+            <span>本机最佳</span>
+            ${bestSummary}
+          </div>
+          <ul class="case-list">
+            ${names.map((n, i) => {
+              const lv = levels[i];
+              const meta = lv ? `最佳 ${lv.score}分 · ${fmtSec(lv.ms)}` : tags[i];
+              return `<li><span class="case-left"><b class="case-num">0${i + 1}</b><span>${n}</span></span><span class="case-meta">${meta}</span></li>`;
+            }).join('')}
+          </ul>
+          <div class="board-section">
+            <div class="board-title">
+              <span>本机排行榜（前 10 名）</span>
+              <small>按总分 · 用时</small>
+            </div>
+            ${renderLeaderboardHTML(board)}
+          </div>
+        </aside>
+      </section>
+    `);
+    btn('start', () => prepare(0));
+    btn('rules', rules);
+  }
+
+  function rules() {
+    set(`
+      <section class="panel">
+        <div class="eyebrow">训练手册</div>
+        <h1>四项任务，一份报告</h1>
+        <div class="surface">
+          <div class="rule-grid">
+            ${names.map((n, i) => `
+              <div class="rule-card">
+                <strong>0${i + 1} ${n}</strong>
+                <span>${desc[i]}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="rule-note">
+            <strong>评分与排行榜：</strong>每关限时 60 秒，按完成进度得最高 <strong>20 分</strong>；完成本关全部目标后，按剩余时间额外奖励最高 <strong>5 分</strong>（每多剩余 12 秒得 1 分），总分 100 分。每局题目、卡片与移动路径随机生成；四关结束后可输入名字（1–12 字）计入本机前 10 名排行榜。
+          </div>
+          <p style="color:#456069;font-size:13.5px;margin-bottom:0">顶部可随时独立开关背景音乐与音效。第四关有缓慢移动的卡片，若感觉不适请停止游玩。</p>
+          <button type="button" class="primary block-btn" id="back">返回首页</button>
+        </div>
+      </section>
+    `);
+    btn('back', home);
+  }
+
+  function prepare(n) {
+    clear();
+    state.round = n;
+    const lvBest = getLevelBests()[n];
+    set(`
+      <section class="panel">
+        ${renderSteps(n)}
+        <div class="eyebrow">任务 ${n + 1} / 4 · ${tags[n]}</div>
+        <h1>${names[n]}</h1>
+        <p class="intro">${desc[n]}</p>
+        <div class="surface" style="margin-top:14px">
+          <h2>行动提示</h2>
+          <p>${tips[n]}</p>
+          <div class="rule-note">
+            完成进度最高 <strong>20 分</strong> + 完成后速度奖励最高 <strong>5 分</strong>（限时 60 秒）${lvBest ? `<br>单关最佳参考：<strong>${lvBest.score} 分</strong>（${fmtSec(lvBest.ms)}）` : ''}
+          </div>
+          <button type="button" class="primary block-btn" id="go">开始任务</button>
+        </div>
+      </section>
+    `);
+    btn('go', () => start(n));
+  }
+
+  function shell(n, extra, waitingClock) {
+    set(`
+      <section class="panel">
+        ${renderSteps(n)}
+        <div class="panel-head">
+          <div class="panel-title-wrap">
+            <div class="eyebrow">任务 ${n + 1} / 4</div>
+            <h1>${names[n]}</h1>
+            <div class="muted" id="hint">${extra}</div>
+          </div>
+          <div class="timer-box" id="timer-box">
+            <span class="timer-label" id="timer-label">${waitingClock ? '准备阶段' : '剩余时间'}</span>
+            <div class="timer" id="clock">60<span style="font-size:14px"> 秒</span></div>
+          </div>
+        </div>
+        <div class="time-bar" aria-hidden="true"><div class="time-fill" id="time-fill"></div></div>
+        <div class="surface" id="board"></div>
+      </section>
+    `);
+  }
+
+  function clock() {
+    state.time = 60;
+    state.startedAt = Date.now();
+    const labelEl = document.getElementById('timer-label');
+    if (labelEl) labelEl.textContent = '剩余时间';
+
+    function tick() {
+      if (state.ended) return;
+      state.time--;
+      const el = document.getElementById('clock');
+      const box = document.getElementById('timer-box');
+      const fill = document.getElementById('time-fill');
+      if (el) el.innerHTML = state.time + '<span style="font-size:14px"> 秒</span>';
+      if (fill) {
+        fill.style.width = Math.max(0, (state.time / 60) * 100) + '%';
+        if (state.time <= 10) fill.classList.add('urgent');
+      }
+      if (box && state.time <= 10) box.classList.add('urgent');
+
+      if (state.time <= 0) end(true);
+      else later(tick, 1000);
+    }
+    later(tick, 1000);
+  }
+
+  function start(n) {
+    clear();
+    state.ended = false;
+    state.count = 0;
+    state.lock = false;
+    state.first = null;
+    state.startedAt = null;
+    shell(n, desc[n], n === 3);
+    if (n === 0) numbers();
+    if (n === 1) cards(6, false);
+    if (n === 2) quiz();
+    if (n === 3) cards(3, true);
+    if (n !== 3) clock();
+  }
+
+  function end(timedOut = false) {
+    if (state.ended) return;
+    state.ended = true;
+    clear();
+
+    const n = state.round;
+    const den = totals[n];
+    const elapsedMs = timedOut
+      ? LIMIT_MS
+      : state.startedAt === null
+        ? 0
+        : Math.min(LIMIT_MS, Math.max(0, Date.now() - state.startedAt));
+    const completed = state.count === den;
+    const detail = calcRoundScore(state.count, den, elapsedMs, completed);
+
+    state.scores[n] = detail.score;
+    state.details[n] = detail;
+    state.timesMs[n] = elapsedMs;
+
+    const record = updateLevelBest(n, detail.score, elapsedMs);
+    sfx('win');
+
+    set(`
+      <section class="panel">
+        ${renderSteps(n)}
+        <div class="eyebrow">任务 ${n + 1} 完成</div>
+        <h1>${names[n]}</h1>
+        <div class="surface">
+          <div class="result-top">
+            <div class="result-score">${detail.score}<small> / 25</small></div>
+            <div class="result-badges">
+              ${record.isNew ? '<span class="new-record">✦ 单关新佳</span>' : ''}
+              <span class="badge-pill ${detail.score >= 15 ? 'gold' : ''}">${detail.score >= 15 ? '获得本关徽章 ✦' : '继续练习'}</span>
+            </div>
+          </div>
+          <p>完成 ${state.count} / ${den} ${units[n]} · 进度分 <strong>${detail.progress}</strong>/20 + 速度奖励 <strong>${detail.speed}</strong>/5${completed ? '' : '（全部完成后解锁速度奖励）'}</p>
+          <div class="stat-strip">
+            <div class="stat-box">
+              <span>本关用时</span>
+              <strong id="round-time">${fmtSec(elapsedMs)}</strong>
+              <em>限时 60 秒</em>
+            </div>
+            <div class="stat-box">
+              <span>评分构成</span>
+              <strong>${detail.progress} + ${detail.speed}</strong>
+              <em>进度 + 速度</em>
+            </div>
+            <div class="stat-box" id="round-best">
+              <span>单关最佳</span>
+              <strong>${record.best.score} 分</strong>
+              <em>${fmtSec(record.best.ms)}</em>
+            </div>
+          </div>
+          <button type="button" class="primary block-btn" id="next">${n === 3 ? '查看侦探报告' : '下一项任务'}</button>
+        </div>
+      </section>
+    `);
+    btn('next', () => (n === 3 ? report() : prepare(n + 1)));
+  }
+
+  /* ---------- 第一关：数字追踪（每局随机洗牌） ---------- */
+  function numbers() {
+    const board = document.getElementById('board');
+    const base = Array.from({ length: 16 }, (_, i) => i + 1);
+    const values = shuffleDistinct(base, lastNumberSig);
+    lastNumberSig = values.join(',');
+    state.target = 1;
+
+    board.innerHTML = `
+      <div class="status-bar">
+        <div class="status" id="status">请找到数字 1</div>
+        <span class="badge-pill" id="num-prog">0 / 16</span>
+      </div>
+      <div class="grid g4">
+        ${values.map(v => `<button type="button" class="tile" data-n="${v}">${v}</button>`).join('')}
+      </div>
+    `;
+
+    board.querySelectorAll('.tile').forEach(b => {
+      b.onclick = () => {
+        if (state.ended) return;
+        const v = +b.dataset.n;
+        const statusEl = document.getElementById('status');
+        const progEl = document.getElementById('num-prog');
+        if (v === state.target) {
+          sfx('hit');
+          b.classList.add('done');
+          b.disabled = true;
+          state.count++;
+          state.target++;
+          if (progEl) progEl.textContent = `${state.count} / 16`;
+          if (state.count === 16) {
+            if (statusEl) statusEl.textContent = '全部找到！';
+            end(false);
+          } else if (statusEl) {
+            statusEl.textContent = '请找到数字 ' + state.target;
+          }
+        } else {
+          sfx('miss');
+          b.classList.remove('wrong');
+          void b.offsetWidth;
+          b.classList.add('wrong');
+          if (statusEl) statusEl.textContent = '再找找数字 ' + state.target;
+        }
+      };
+    });
+  }
+
+  /* ---------- 第二关 & 第四关：每局随机洗牌 + 第四关随机无遮挡置换 ---------- */
+  function cards(pairs, moving) {
+    const allWithTone = symbols.map((v, tone) => ({ v, tone }));
+    const chosen = moving ? shuffle(allWithTone).slice(0, pairs) : allWithTone.slice(0, pairs);
+    const arr = shuffle([...chosen, ...chosen]).map((item, i) => ({
+      v: item.v,
+      tone: item.tone,
+      id: i,
+      done: false,
+      open: moving
+    }));
+    state.cards = arr;
+    state.lock = moving;
+    const board = document.getElementById('board');
+
+    function draw(message, stageTag) {
+      const badge = stageTag || `已配对 ${state.count} / ${pairs}`;
+      board.innerHTML = `
+        <div class="status-bar">
+          <div class="status" id="status">${message}</div>
+          <span class="badge-pill">${badge}</span>
+        </div>
+        <div class="grid ${pairs === 6 ? 'g4' : 'g3'}">
+          ${state.cards.map(c => `
+            <button type="button"
+              class="tile card ${c.open ? 'open' : ''} ${c.done ? 'done' : ''}"
+              data-id="${c.id}"
+              data-tone="${c.tone}"
+              ${c.done ? 'disabled' : ''}
+              aria-label="${c.open || c.done ? c.v : '未翻开的线索卡'}">${c.open || c.done ? c.v : '?'}</button>
+          `).join('')}
+        </div>
+      `;
+      board.querySelectorAll('.card').forEach(b => {
+        b.onclick = () => flip(+b.dataset.id);
+      });
+    }
+
+    function flip(id) {
+      if (state.lock || state.ended) return;
+      const c = state.cards.find(x => x.id === id);
+      if (!c || c.done || c.open) return;
+      c.open = true;
+      sfx('flip');
+
+      if (!state.first) {
+        state.first = c;
+        draw('再翻一张相同线索');
+        return;
+      }
+
+      const first = state.first;
+      state.lock = true;
+      draw('正在比对线索…');
+      later(() => {
+        if (state.ended) return;
+        if (first.v === c.v) {
+          first.done = c.done = true;
+          state.count++;
+          sfx('hit');
+        } else {
+          first.open = c.open = false;
+          sfx('miss');
+        }
+        state.first = null;
+        state.lock = false;
+        draw(`已找到 ${state.count} / ${pairs} 对`);
+        if (state.count === pairs) end(false);
+      }, 800);
+    }
+
+    if (!moving) {
+      draw('翻开卡片，找到相同的线索');
+      return;
+    }
+
+    // 随机选择一个不同于上一局的安全无遮挡置换
+    const candidates = safePermutations.map((_, idx) => idx).filter(idx => idx !== lastPermIdx);
+    const permIdx = candidates[Math.floor(Math.random() * candidates.length)];
+    lastPermIdx = permIdx;
+    const perm = safePermutations[permIdx];
+    state.permIdx = permIdx;
+
+    draw('阶段 1/3：记住线索的位置（3 秒）', '记忆阶段');
+    later(() => {
+      if (state.ended) return;
+      state.cards.forEach(c => { c.open = false; });
+      draw('阶段 2/3：追踪移动中的卡片', '移动阶段');
+      sfx('move');
+
+      const grid = board.querySelector('.grid');
+      if (grid) {
+        void grid.offsetWidth;
+        [...grid.children].forEach((el, i) => {
+          const dest = perm[i];
+          const dx = (dest % 3) - (i % 3);
+          const dy = Math.floor(dest / 3) - Math.floor(i / 3);
+          el.classList.add('swap');
+          el.style.transform = `translate(calc(${dx} * (100% + var(--gap))), calc(${dy} * (100% + var(--gap))))`;
+        });
+      }
+    }, 3000);
+
+    later(() => {
+      if (state.ended) return;
+      const old = state.cards;
+      const nextCards = new Array(6);
+      old.forEach((card, i) => {
+        nextCards[perm[i]] = card;
+      });
+      state.cards = nextCards;
+      state.lock = false;
+      draw('阶段 3/3：卡片停下了，开始配对');
+      clock();
+    }, 7000);
+  }
+
+  /* ---------- 第三关：密码破译（每局随机抽 5 题并打乱选项） ---------- */
+  function quiz() {
+    state.q = 0;
+    state.quizSet = shuffle(questionBank).slice(0, 5).map(item => ({
+      prompt: item[0],
+      options: shuffle(item[1]),
+      answer: item[2]
+    }));
+
+    function draw() {
+      const q = state.quizSet[state.q];
+      const board = document.getElementById('board');
+      board.innerHTML = `
+        <div class="status-bar">
+          <div class="status">观察规律，选择正确密码</div>
+          <span class="badge-pill">第 ${state.q + 1} / 5 题</span>
+        </div>
+        <div class="question-card">
+          <p class="question">${escapeHTML(q.prompt)}</p>
+        </div>
+        <div class="choices">
+          ${q.options.map(v => `<button type="button" class="choice">${escapeHTML(v)}</button>`).join('')}
+        </div>
+        <p class="feedback-line" id="feedback"></p>
+      `;
+
+      board.querySelectorAll('.choice').forEach(b => {
+        b.onclick = () => {
+          if (state.lock || state.ended) return;
+          state.lock = true;
+          const correct = b.textContent === q.answer;
+          if (correct) {
+            state.count++;
+            b.classList.add('right');
+            sfx('hit');
+          } else {
+            b.classList.add('wrong');
+            board.querySelectorAll('.choice').forEach(opt => {
+              if (opt.textContent === q.answer) opt.classList.add('right');
+            });
+            sfx('miss');
+          }
+          const fb = document.getElementById('feedback');
+          if (fb) fb.textContent = correct ? '回答正确！' : '正确答案是 ' + q.answer;
+
+          later(() => {
+            if (state.ended) return;
+            state.q++;
+            state.lock = false;
+            if (state.q === 5) end(false);
+            else draw();
+          }, correct ? 400 : 1000);
+        };
+      });
+    }
+
+    draw();
+  }
+
+  /* ---------- 总结报告页（新纪录奖章 + 名字保存排行榜 + 跳过保存） ---------- */
+  function report() {
+    const total = state.scores.reduce((a, b) => a + b, 0);
+    const totalMs = state.timesMs.reduce((a, b) => a + b, 0);
+    const title = total >= 85 ? '金牌侦探' : total >= 60 ? '银牌侦探' : '见习侦探';
+
+    const initialBoard = getLeaderboard();
+    const prevTop = initialBoard.length > 0 ? initialBoard[0] : null;
+    const isNewTopRecord = isStrictlyBetterThanTop(total, totalMs, prevTop);
+
+    if (isNewTopRecord) {
+      sfx('record');
+    } else {
+      sfx('win');
+    }
+
+    let savedState = 'pending'; // 'pending' | 'saved' | 'skipped'
+    let currentBoard = initialBoard;
+    let highlightId = '';
+    let storageWriteFailed = storageReadError;
+
+    function renderBestBox() {
+      const top = currentBoard.length > 0 ? currentBoard[0] : null;
+      if (!top) {
+        return `
+          <span>本机最佳</span>
+          <strong>暂无记录</strong>
+          <em>保存后计入</em>
+        `;
+      }
+      return `
+        <span>本机最佳</span>
+        <strong>${top.score} 分</strong>
+        <em>${fmtSec(top.ms)}</em>
+      `;
+    }
+
+    function renderSaveArea() {
+      if (savedState === 'saved') {
+        return `<div class="rule-note" id="save-done">已登记成绩，本机历史排行榜已更新。</div>`;
+      }
+      if (savedState === 'skipped') {
+        return `<div class="rule-note" id="save-skipped">已跳过本次成绩保存，未修改历史排行榜与最佳记录。</div>`;
+      }
+      return `
+        <div class="save-card" id="save-card">
+          <label for="player-name">登记侦探名字（去空白后 1–12 字，保存到本机排行榜）</label>
+          <input type="text" class="name-input" id="player-name" maxlength="20" autocomplete="off" placeholder="请输入名字（1–12 字）">
+          <div class="form-msg" id="name-error" aria-live="polite" hidden></div>
+          <div class="save-actions">
+            <button type="button" class="save-btn" id="save-score">保存成绩</button>
+            <button type="button" class="subtle-btn" id="skip-score">跳过保存</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function drawReport() {
+      set(`
+        <section class="panel">
+          <div class="eyebrow">训练完成 · 总结档案</div>
+          <h1>你的侦探报告</h1>
+          <div class="surface">
+            ${isNewTopRecord ? `
+              <div class="record-popup" id="record-banner" role="status">
+                <div>
+                  <strong>🎖 新纪录</strong>
+                  <span>${prevTop ? '突破本机历史第一名！保存名字即可载入榜首。' : '创造本机首个挑战纪录！保存名字即可登上榜首。'}</span>
+                </div>
+              </div>
+            ` : ''}
+            <div class="result-top">
+              <div class="result-score">${total}<small> / 100</small></div>
+              <div class="result-badges">
+                ${isNewTopRecord ? '<span class="new-record">🎖 新纪录</span>' : ''}
+                <span class="badge-pill gold">${title} ✦</span>
+              </div>
+            </div>
+            <p style="margin-top:8px">每一次专注观察，都是发现真相的起点。</p>
+            <div class="stat-strip">
+              <div class="stat-box">
+                <span>本局总用时</span>
+                <strong id="total-time">${fmtSec(totalMs)}</strong>
+                <em>四关作答合计</em>
+              </div>
+              <div class="stat-box">
+                <span>获得徽章</span>
+                <strong>${state.scores.filter(s => s >= 15).length} / 4 枚</strong>
+                <em>单关 ≥15 分</em>
+              </div>
+              <div class="stat-box" id="best-total">
+                ${renderBestBox()}
+              </div>
+            </div>
+            <div class="score-grid">
+              ${names.map((n, i) => {
+                const d = state.details[i] || { progress: 0, speed: 0 };
+                return `
+                  <div class="score-item">
+                    <span>${n}</span>
+                    <strong>${state.scores[i]}</strong>
+                    <small>进度 ${d.progress} + 速度 ${d.speed}<br>用时 ${fmtSec(state.timesMs[i])} · ${state.scores[i] >= 15 ? '✦ 徽章' : '待提升'}</small>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            ${storageWriteFailed ? '<div class="storage-warn" id="storage-warn" role="alert">本地存储当前不可用，无法持久保存排行榜；你仍可跳过保存或直接再玩一次。</div>' : ''}
+            <div id="save-zone">${renderSaveArea()}</div>
+            <div class="board-section">
+              <div class="board-title">
+                <span>本机历史排行榜（前 10 名）</span>
+                <small>总分降序 · 同分用时升序</small>
+              </div>
+              <div id="report-board">${renderLeaderboardHTML(currentBoard, highlightId)}</div>
+            </div>
+            <button type="button" class="primary block-btn" id="again">再玩一次</button>
+          </div>
+        </section>
+      `);
+
+      bindSaveEvents();
+      btn('again', home);
+    }
+
+    function bindSaveEvents() {
+      const input = document.getElementById('player-name');
+      const errEl = document.getElementById('name-error');
+      const saveBtn = document.getElementById('save-score');
+      const skipBtn = document.getElementById('skip-score');
+
+      function submitSave() {
+        if (!input) return;
+        const cleaned = normalizeName(input.value);
+        const charLen = [...cleaned].length;
+        if (charLen < 1 || charLen > 12) {
+          sfx('miss');
+          if (errEl) {
+            errEl.hidden = false;
+            errEl.textContent = '名字去空白后需为 1 至 12 个字，请重新输入或选择跳过保存。';
+          }
+          return;
+        }
+        const res = saveToLeaderboard(cleaned, total, totalMs);
+        if (!res.ok) {
+          storageWriteFailed = true;
+          sfx('miss');
+          drawReport();
+          return;
+        }
+        sfx('hit');
+        currentBoard = res.list;
+        highlightId = res.entryId;
+        savedState = 'saved';
+        drawReport();
+      }
+
+      if (saveBtn) {
+        saveBtn.onclick = submitSave;
+      }
+      if (input) {
+        input.onkeydown = e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            submitSave();
+          }
+        };
+      }
+      if (skipBtn) {
+        skipBtn.onclick = () => {
+          sfx('tap');
+          savedState = 'skipped';
+          drawReport();
+        };
+      }
+    }
+
+    drawReport();
+  }
+
+  home();
+})();
+</script>
+</body>
+</html>
