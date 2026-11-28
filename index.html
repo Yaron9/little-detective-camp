@@ -951,7 +951,7 @@ button:focus-visible, input:focus-visible {
   white-space: nowrap;
 }
 .swap {
-  transition: transform 3.8s ease-in-out;
+  transition: transform 2.8s ease-in-out;
   will-change: transform;
 }
 @keyframes shake {
@@ -1051,28 +1051,28 @@ button:focus-visible, input:focus-visible {
   const bgmLabel = document.querySelector('#bgm-label');
   const sfxLabel = document.querySelector('#sfx-label');
 
-  const STORAGE_RANK = 'detective_camp_rank_v1';
-  const STORAGE_LEVELS = 'detective_camp_levels_v1';
+  const STORAGE_RANK = 'detective_camp_rank_bonus_v2';
+  const STORAGE_LEVELS = 'detective_camp_levels_bonus_v2';
   const STORAGE_AUDIO = 'detective_camp_audio_v2';
   const LIMIT_MS = 60000;
   const MAX_RANKS = 10;
 
   const names = ['数字追踪', '线索配对', '密码破译', '移动线索'];
   const shortNames = ['追踪', '配对', '破译', '移动'];
-  const tags = ['专注搜索', '位置记忆', '规律推理', '动态追踪'];
+  const tags = ['基础关', '基础关', '基础关', '附加关'];
   const desc = [
     '按从小到大的顺序，找到 1 到 16。',
     '翻开两张线索卡，找出全部 6 对。',
     '观察规律，从四个选项中找出答案。',
-    '先记住卡片，再追踪移动后的线索，找出 3 对。'
+    '先记住 8 张卡片，再追踪移动后的线索，找出 4 对。'
   ];
   const tips = [
     '点错不会扣分，继续寻找下一个目标数字。',
     '两张相同的卡片会被收集；记住翻过的图案与颜色。',
     '每局随机抽取 5 题，每题只能选择一次，答错后会提示正确答案。',
-    '先观察 3 秒，追踪卡片移动 4 秒，停下后开始 60 秒计时。'
+    '先观察 3 秒，追踪卡片移动 3 秒，停下后开始 60 秒计时。每配对成功加 10 分，配错一次扣 5 分。'
   ];
-  const totals = [16, 6, 5, 3];
+  const totals = [16, 6, 5, 4];
   const units = ['个', '对', '题', '对'];
   const symbols = ['◆', '●', '▲', '✿', '★', '☾'];
   const medals = ['🥇', '🥈', '🥉'];
@@ -1099,12 +1099,10 @@ button:focus-visible, input:focus-visible {
     ['(2, 6)、(3, 9)、(4, 12)、(5, ？)', ['13', '14', '15', '16'], '15']
   ];
 
-  // 第四关 3×2 棋盘的 4 种无交点、无遮挡、无不动点双射置换（dest[i] 表示旧格位 i 移向的新格位）
+  // 2×4 棋盘沿外圈移动，每张卡片只移到相邻格位。
   const safePermutations = [
-    [1, 2, 5, 0, 3, 4], // 外圈顺时针轮转
-    [3, 0, 1, 4, 5, 2], // 外圈逆时针轮转
-    [1, 3, 5, 0, 2, 4], // 左右双三角顺旋
-    [3, 0, 4, 1, 5, 2]  // 左右双三角逆旋
+    [1, 2, 3, 7, 0, 4, 5, 6],
+    [4, 0, 1, 2, 5, 6, 7, 3]
   ];
 
   let lastNumberSig = '';
@@ -1514,7 +1512,7 @@ button:focus-visible, input:focus-visible {
             <span class="stamp">机密档案</span>
           </div>
           <h2>你的侦探档案</h2>
-          <p>进度最高 20 分，完成后按剩余时间奖励最高 5 分。</p>
+          <p>前三关积累基础分，第四关配对加分、配错减分。</p>
           <div class="best-banner" id="home-best">
             <span>本机最佳</span>
             ${bestSummary}
@@ -1528,7 +1526,7 @@ button:focus-visible, input:focus-visible {
           </ul>
           <div class="board-section">
             <div class="board-title">
-              <span>本机排行榜（前 10 名）</span>
+              <span>附加关新规则排行榜（前 10 名）</span>
               <small>按总分 · 用时</small>
             </div>
             ${renderLeaderboardHTML(board)}
@@ -1555,7 +1553,7 @@ button:focus-visible, input:focus-visible {
             `).join('')}
           </div>
           <div class="rule-note">
-            <strong>评分与排行榜：</strong>每关限时 60 秒，按完成进度得最高 <strong>20 分</strong>；完成本关全部目标后，按剩余时间额外奖励最高 <strong>5 分</strong>（每多剩余 12 秒得 1 分），总分 100 分。每局题目、卡片与移动路径随机生成；四关结束后可输入名字（1–12 字）计入本机前 10 名排行榜。
+            <strong>评分与排行榜：</strong>前三关为基础关，每关进度最高 20 分，全部完成后速度奖励最高 5 分，合计最高 75 分。第四关为附加关，每对加 10 分，每次配错扣 5 分；附加分最低 -40 分，总分最低 0 分、最高 115 分。每关限时 60 秒，第四关预览和移动不计时。新规则使用独立的本机排行榜，旧记录仍保留在浏览器中。
           </div>
           <p style="color:#456069;font-size:13.5px;margin-bottom:0">顶部可随时独立开关背景音乐与音效。第四关有缓慢移动的卡片，若感觉不适请停止游玩。</p>
           <button type="button" class="primary block-btn" id="back">返回首页</button>
@@ -1579,7 +1577,7 @@ button:focus-visible, input:focus-visible {
           <h2>行动提示</h2>
           <p>${tips[n]}</p>
           <div class="rule-note">
-            完成进度最高 <strong>20 分</strong> + 完成后速度奖励最高 <strong>5 分</strong>（限时 60 秒）${lvBest ? `<br>单关最佳参考：<strong>${lvBest.score} 分</strong>（${fmtSec(lvBest.ms)}）` : ''}
+            ${n === 3 ? '附加挑战：每配对成功 +10 分；每次配错 -5 分，最低 -40 分。总分最低 0 分。' : '基础关：完成进度最高 <strong>20 分</strong> + 完成后速度奖励最高 <strong>5 分</strong>（限时 60 秒）'}${lvBest ? `<br>单关最佳参考：<strong>${lvBest.score} 分</strong>（${fmtSec(lvBest.ms)}）` : ''}
           </div>
           <button type="button" class="primary block-btn" id="go">开始任务</button>
         </div>
@@ -1638,6 +1636,7 @@ button:focus-visible, input:focus-visible {
     clear();
     state.ended = false;
     state.count = 0;
+    state.misses = 0;
     state.lock = false;
     state.first = null;
     state.startedAt = null;
@@ -1645,7 +1644,7 @@ button:focus-visible, input:focus-visible {
     if (n === 0) numbers();
     if (n === 1) cards(6, false);
     if (n === 2) quiz();
-    if (n === 3) cards(3, true);
+    if (n === 3) cards(4, true);
     if (n !== 3) clock();
   }
 
@@ -1662,7 +1661,10 @@ button:focus-visible, input:focus-visible {
         ? 0
         : Math.min(LIMIT_MS, Math.max(0, Date.now() - state.startedAt));
     const completed = state.count === den;
-    const detail = calcRoundScore(state.count, den, elapsedMs, completed);
+    const bonusEarned = state.count * 10;
+    const detail = n === 3
+      ? { progress: bonusEarned, speed: 0, misses: state.misses, score: Math.max(-40, bonusEarned - state.misses * 5) }
+      : calcRoundScore(state.count, den, elapsedMs, completed);
 
     state.scores[n] = detail.score;
     state.details[n] = detail;
@@ -1678,13 +1680,13 @@ button:focus-visible, input:focus-visible {
         <h1>${names[n]}</h1>
         <div class="surface">
           <div class="result-top">
-            <div class="result-score">${detail.score}<small> / 25</small></div>
+            <div class="result-score">${n === 3 && detail.score > 0 ? '+' : ''}${detail.score}<small> ${n === 3 ? '附加分' : '/ 25'}</small></div>
             <div class="result-badges">
               ${record.isNew ? '<span class="new-record">✦ 单关新佳</span>' : ''}
               <span class="badge-pill ${detail.score >= 15 ? 'gold' : ''}">${detail.score >= 15 ? '获得本关徽章 ✦' : '继续练习'}</span>
             </div>
           </div>
-          <p>完成 ${state.count} / ${den} ${units[n]} · 进度分 <strong>${detail.progress}</strong>/20 + 速度奖励 <strong>${detail.speed}</strong>/5${completed ? '' : '（全部完成后解锁速度奖励）'}</p>
+          <p>${n === 3 ? `成功 ${state.count} 对 +${detail.progress} 分 · 配错 ${state.misses} 次 -${state.misses * 5} 分（附加分最低 -40）` : `完成 ${state.count} / ${den} ${units[n]} · 进度分 <strong>${detail.progress}</strong>/20 + 速度奖励 <strong>${detail.speed}</strong>/5${completed ? '' : '（全部完成后解锁速度奖励）'}`}</p>
           <div class="stat-strip">
             <div class="stat-box">
               <span>本关用时</span>
@@ -1693,8 +1695,8 @@ button:focus-visible, input:focus-visible {
             </div>
             <div class="stat-box">
               <span>评分构成</span>
-              <strong>${detail.progress} + ${detail.speed}</strong>
-              <em>进度 + 速度</em>
+              <strong>${n === 3 ? `${detail.progress} − ${state.misses * 5}` : `${detail.progress} + ${detail.speed}`}</strong>
+              <em>${n === 3 ? '配对加分 − 错误扣分' : '进度 + 速度'}</em>
             </div>
             <div class="stat-box" id="round-best">
               <span>单关最佳</span>
@@ -1773,13 +1775,14 @@ button:focus-visible, input:focus-visible {
     const board = document.getElementById('board');
 
     function draw(message, stageTag) {
-      const badge = stageTag || `已配对 ${state.count} / ${pairs}`;
+      const bonus = Math.max(-40, state.count * 10 - state.misses * 5);
+      const badge = stageTag || (moving ? `已配对 ${state.count}/${pairs} · 附加 ${bonus > 0 ? '+' : ''}${bonus} 分` : `已配对 ${state.count} / ${pairs}`);
       board.innerHTML = `
         <div class="status-bar">
           <div class="status" id="status">${message}</div>
           <span class="badge-pill">${badge}</span>
         </div>
-        <div class="grid ${pairs === 6 ? 'g4' : 'g3'}">
+        <div class="grid g4">
           ${state.cards.map(c => `
             <button type="button"
               class="tile card ${c.open ? 'open' : ''} ${c.done ? 'done' : ''}"
@@ -1819,11 +1822,12 @@ button:focus-visible, input:focus-visible {
           sfx('hit');
         } else {
           first.open = c.open = false;
+          if (moving) state.misses++;
           sfx('miss');
         }
         state.first = null;
         state.lock = false;
-        draw(`已找到 ${state.count} / ${pairs} 对`);
+        draw(moving ? (first.v === c.v ? '配对成功，加 10 分！' : '配错了，扣 5 分') : `已找到 ${state.count} / ${pairs} 对`);
         if (state.count === pairs) end(false);
       }, 800);
     }
@@ -1852,8 +1856,8 @@ button:focus-visible, input:focus-visible {
         void grid.offsetWidth;
         [...grid.children].forEach((el, i) => {
           const dest = perm[i];
-          const dx = (dest % 3) - (i % 3);
-          const dy = Math.floor(dest / 3) - Math.floor(i / 3);
+          const dx = (dest % 4) - (i % 4);
+          const dy = Math.floor(dest / 4) - Math.floor(i / 4);
           el.classList.add('swap');
           el.style.transform = `translate(calc(${dx} * (100% + var(--gap))), calc(${dy} * (100% + var(--gap))))`;
         });
@@ -1863,7 +1867,7 @@ button:focus-visible, input:focus-visible {
     later(() => {
       if (state.ended) return;
       const old = state.cards;
-      const nextCards = new Array(6);
+      const nextCards = new Array(8);
       old.forEach((card, i) => {
         nextCards[perm[i]] = card;
       });
@@ -1871,7 +1875,7 @@ button:focus-visible, input:focus-visible {
       state.lock = false;
       draw('阶段 3/3：卡片停下了，开始配对');
       clock();
-    }, 7000);
+    }, 6000);
   }
 
   /* ---------- 第三关：密码破译（每局随机抽 5 题并打乱选项） ---------- */
@@ -1935,7 +1939,7 @@ button:focus-visible, input:focus-visible {
 
   /* ---------- 总结报告页（新纪录奖章 + 名字保存排行榜 + 跳过保存） ---------- */
   function report() {
-    const total = state.scores.reduce((a, b) => a + b, 0);
+    const total = Math.max(0, state.scores.reduce((a, b) => a + b, 0));
     const totalMs = state.timesMs.reduce((a, b) => a + b, 0);
     const title = total >= 85 ? '金牌侦探' : total >= 60 ? '银牌侦探' : '见习侦探';
 
@@ -2005,7 +2009,7 @@ button:focus-visible, input:focus-visible {
               </div>
             ` : ''}
             <div class="result-top">
-              <div class="result-score">${total}<small> / 100</small></div>
+              <div class="result-score">${total}<small> / 115</small></div>
               <div class="result-badges">
                 ${isNewTopRecord ? '<span class="new-record">🎖 新纪录</span>' : ''}
                 <span class="badge-pill gold">${title} ✦</span>
@@ -2033,8 +2037,8 @@ button:focus-visible, input:focus-visible {
                 return `
                   <div class="score-item">
                     <span>${n}</span>
-                    <strong>${state.scores[i]}</strong>
-                    <small>进度 ${d.progress} + 速度 ${d.speed}<br>用时 ${fmtSec(state.timesMs[i])} · ${state.scores[i] >= 15 ? '✦ 徽章' : '待提升'}</small>
+                    <strong>${i === 3 && state.scores[i] > 0 ? '+' : ''}${state.scores[i]}</strong>
+                    <small>${i === 3 ? `附加关 · 配对 +${d.progress} / 配错 -${d.misses * 5}` : `进度 ${d.progress} + 速度 ${d.speed}`}<br>用时 ${fmtSec(state.timesMs[i])} · ${state.scores[i] >= 15 ? '✦ 徽章' : '待提升'}</small>
                   </div>
                 `;
               }).join('')}
