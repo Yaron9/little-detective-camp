@@ -1062,8 +1062,8 @@ button:focus-visible, input:focus-visible {
   const bgmLabel = document.querySelector('#bgm-label');
   const sfxLabel = document.querySelector('#sfx-label');
 
-  const STORAGE_RANK = 'detective_camp_rank_balanced_v4';
-  const STORAGE_LEVELS = 'detective_camp_levels_balanced_v4';
+  const STORAGE_RANK = 'detective_camp_rank_uniform_v5';
+  const STORAGE_LEVELS = 'detective_camp_levels_uniform_v5';
   const STORAGE_AUDIO = 'detective_camp_audio_v2';
   const LIMIT_MS = 60000;
   const MAX_RANKS = 10;
@@ -1111,14 +1111,15 @@ button:focus-visible, input:focus-visible {
   ];
 
   const difficulties = {
-    easy: { label: '稳健', pairs: 3, cols: 3, duration: 4000, rewards: [4, 4, 4], penalty: 2, floor: -12, path: [0,1,2,5,4,3] },
-    normal: { label: '挑战', pairs: 4, cols: 4, duration: 3000, rewards: [5, 5, 5, 5], penalty: 3, floor: -20, path: [0,1,2,3,7,6,5,4] },
-    hard: { label: '大师', pairs: 6, cols: 4, duration: 2000, rewards: [4, 4, 4, 4, 4, 5], penalty: 4, floor: -25, path: [0,1,2,3,7,11,10,9,8,4] }
+    easy: { label: '稳健', pairs: 3, cols: 3, duration: 4000, reward: 2, penalty: 1, floor: -7, path: [0,1,2,5,4,3] },
+    normal: { label: '挑战', pairs: 4, cols: 4, duration: 3000, reward: 3, penalty: 2, floor: -13, path: [0,1,2,3,7,6,5,4] },
+    hard: { label: '大师', pairs: 6, cols: 4, duration: 2000, reward: 4, penalty: 4, floor: -25, path: [0,1,2,3,7,11,10,9,8,4] }
   };
   function bonusScore(count, misses) {
     const d = difficulties[state.difficulty];
-    const progress = d.rewards.slice(0, count).reduce((a, b) => a + b, 0);
-    return { progress, misses, speed: 0, score: Math.max(d.floor, progress - misses * d.penalty) };
+    const completion = count === d.pairs ? 1 : 0;
+    const progress = count * d.reward;
+    return { progress, completion, misses, speed: 0, score: Math.max(d.floor, progress + completion - misses * d.penalty) };
   }
 
   let lastNumberSig = '';
@@ -1590,7 +1591,7 @@ button:focus-visible, input:focus-visible {
             `).join('')}
           </div>
           <div class="rule-note">
-            <strong>评分与排行榜：</strong>前三关最高 75 分；第四关选择稳健、挑战或大师，配对加分、配错扣分，最高可加 25 分。总分最低 0 分、最高 100 分。每关限时 60 秒，第四关预览和移动不计时。新规则使用独立榜单，旧记录仍保留在浏览器中。
+            <strong>评分与排行榜：</strong>前三关最高 75 分；第四关选择稳健、挑战或大师，同一难度每对加分相同，全部配对另加 1 分，配错扣分。附加关最高加 25 分，总分最低 0、最高 100 分。每关限时 60 秒，第四关预览和移动不计时。新规则使用独立榜单，旧记录仍保留在浏览器中。
           </div>
           <p style="color:#456069;font-size:13.5px;margin-bottom:0">顶部可随时独立开关背景音乐与音效。第四关有缓慢移动的卡片，若感觉不适请停止游玩。</p>
           <button type="button" class="primary block-btn" id="back">返回首页</button>
@@ -1616,7 +1617,7 @@ button:focus-visible, input:focus-visible {
           <div class="rule-note">
             ${n === 3 ? '选择难度：难度越高，风险和最高奖励越大。大师关中间两张卡不移动。总分最低 0、最高 100 分。' : '基础关：完成进度最高 <strong>20 分</strong> + 完成后速度奖励最高 <strong>5 分</strong>（限时 60 秒）'}${lvBest && n !== 3 ? `<br>单关最佳参考：<strong>${lvBest.score} 分</strong>（${fmtSec(lvBest.ms)}）` : ''}
           </div>
-          ${n === 3 ? `<fieldset class="rule-note" style="border:1px solid #bfd1c8"><legend>选择附加关难度</legend><label style="display:block;margin:10px 0"><input type="radio" name="difficulty" value="easy"> 稳健：6 张，移动 4 秒；每对 +4，错一次 −2，范围 −12 至 +12</label><label style="display:block;margin:10px 0"><input type="radio" name="difficulty" value="normal" checked> 挑战：8 张，移动 3 秒；每对 +5，错一次 −3，范围 −20 至 +20</label><label style="display:block;margin:10px 0"><input type="radio" name="difficulty" value="hard"> 大师：12 张，移动 2 秒；前 5 对各 +4，最后一对 +5，错一次 −4，范围 −25 至 +25</label></fieldset>` : ''}
+          ${n === 3 ? `<fieldset class="rule-note" style="border:1px solid #bfd1c8"><legend>选择附加关难度（全部配对另加 1 分）</legend><label style="display:block;margin:10px 0"><input type="radio" name="difficulty" value="easy"> 稳健：6 张，移动 4 秒；每对 +2，错一次 −1，范围 −7 至 +7</label><label style="display:block;margin:10px 0"><input type="radio" name="difficulty" value="normal" checked> 挑战：8 张，移动 3 秒；每对 +3，错一次 −2，范围 −13 至 +13</label><label style="display:block;margin:10px 0"><input type="radio" name="difficulty" value="hard"> 大师：12 张，移动 2 秒；每对 +4，错一次 −4，范围 −25 至 +25</label></fieldset>` : ''}
           <button type="button" class="primary block-btn" id="go">开始任务</button>
         </div>
       </section>
@@ -1702,6 +1703,7 @@ button:focus-visible, input:focus-visible {
     const detail = n === 3
       ? bonusScore(state.count, state.misses)
       : calcRoundScore(state.count, den, elapsedMs, completed);
+    detail.badge = n === 3 ? completed && detail.score > 0 : detail.score >= 15;
 
     state.scores[n] = detail.score;
     state.details[n] = detail;
@@ -1720,10 +1722,10 @@ button:focus-visible, input:focus-visible {
             <div class="result-score">${n === 3 && detail.score > 0 ? '+' : ''}${detail.score}<small> ${n === 3 ? '附加分' : '/ 25'}</small></div>
             <div class="result-badges">
               ${record.isNew ? '<span class="new-record">✦ 单关新佳</span>' : ''}
-              <span class="badge-pill ${detail.score >= 15 ? 'gold' : ''}">${detail.score >= 15 ? '获得本关徽章 ✦' : '继续练习'}</span>
+              <span class="badge-pill ${detail.badge ? 'gold' : ''}">${detail.badge ? '获得本关徽章 ✦' : '继续练习'}</span>
             </div>
           </div>
-          <p>${n === 3 ? `${difficulties[state.difficulty].label} · 成功 ${state.count} 对 +${detail.progress} 分 · 配错 ${state.misses} 次 -${state.misses * difficulties[state.difficulty].penalty} 分（附加分最低 ${difficulties[state.difficulty].floor}）` : `完成 ${state.count} / ${den} ${units[n]} · 进度分 <strong>${detail.progress}</strong>/20 + 速度奖励 <strong>${detail.speed}</strong>/5${completed ? '' : '（全部完成后解锁速度奖励）'}`}</p>
+          <p>${n === 3 ? `${difficulties[state.difficulty].label} · 配对 ${state.count} 对 +${detail.progress} 分 · 全部完成奖励 +${detail.completion} 分 · 配错 ${state.misses} 次 -${state.misses * difficulties[state.difficulty].penalty} 分（附加分最低 ${difficulties[state.difficulty].floor}）` : `完成 ${state.count} / ${den} ${units[n]} · 进度分 <strong>${detail.progress}</strong>/20 + 速度奖励 <strong>${detail.speed}</strong>/5${completed ? '' : '（全部完成后解锁速度奖励）'}`}</p>
           <div class="stat-strip">
             <div class="stat-box">
               <span>本关用时</span>
@@ -1732,8 +1734,8 @@ button:focus-visible, input:focus-visible {
             </div>
             <div class="stat-box">
               <span>评分构成</span>
-              <strong>${n === 3 ? `${detail.progress} − ${state.misses * difficulties[state.difficulty].penalty}` : `${detail.progress} + ${detail.speed}`}</strong>
-              <em>${n === 3 ? '配对加分 − 错误扣分' : '进度 + 速度'}</em>
+              <strong>${n === 3 ? `${detail.progress} + ${detail.completion} − ${state.misses * difficulties[state.difficulty].penalty}` : `${detail.progress} + ${detail.speed}`}</strong>
+              <em>${n === 3 ? '配对 + 完成 − 错误' : '进度 + 速度'}</em>
             </div>
             <div class="stat-box" id="round-best">
               <span>单关最佳</span>
@@ -1864,7 +1866,7 @@ button:focus-visible, input:focus-visible {
         }
         state.first = null;
         state.lock = false;
-        draw(moving ? (first.v === c.v ? `配对成功，加 ${difficulties[state.difficulty].rewards[state.count - 1]} 分！` : `配错了，扣 ${difficulties[state.difficulty].penalty} 分`) : `已找到 ${state.count} / ${pairs} 对`);
+        draw(moving ? (first.v === c.v ? `配对成功，加 ${difficulties[state.difficulty].reward} 分！` : `配错了，扣 ${difficulties[state.difficulty].penalty} 分`) : `已找到 ${state.count} / ${pairs} 对`);
         if (state.count === pairs) end(false);
       }, 800);
     }
@@ -2065,8 +2067,8 @@ button:focus-visible, input:focus-visible {
               </div>
               <div class="stat-box">
                 <span>获得徽章</span>
-                <strong>${state.scores.filter(s => s >= 15).length} / 4 枚</strong>
-                <em>单关 ≥15 分</em>
+                <strong>${state.details.filter(d => d && d.badge).length} / 4 枚</strong>
+                <em>基础关 ≥15 分；附加关完成且得正分</em>
               </div>
               <div class="stat-box" id="best-total">
                 ${renderBestBox()}
@@ -2079,7 +2081,7 @@ button:focus-visible, input:focus-visible {
                   <div class="score-item">
                     <span>${n}${i === 3 ? ' · ' + difficulties[state.difficulty].label : ''}</span>
                     <strong>${i === 3 && state.scores[i] > 0 ? '+' : ''}${state.scores[i]}</strong>
-                    <small>${i === 3 ? `附加关 · 配对 +${d.progress} / 配错 -${d.misses * difficulties[state.difficulty].penalty}` : `进度 ${d.progress} + 速度 ${d.speed}`}<br>用时 ${fmtSec(state.timesMs[i])} · ${state.scores[i] >= 15 ? '✦ 徽章' : '待提升'}</small>
+                    <small>${i === 3 ? `配对 +${d.progress} / 完成 +${d.completion} / 配错 -${d.misses * difficulties[state.difficulty].penalty}` : `进度 ${d.progress} + 速度 ${d.speed}`}<br>用时 ${fmtSec(state.timesMs[i])} · ${d.badge ? '✦ 徽章' : '待提升'}</small>
                   </div>
                 `;
               }).join('')}
