@@ -1062,8 +1062,8 @@ button:focus-visible, input:focus-visible {
   const bgmLabel = document.querySelector('#bgm-label');
   const sfxLabel = document.querySelector('#sfx-label');
 
-  const STORAGE_RANK = 'detective_camp_rank_difficulty_v3';
-  const STORAGE_LEVELS = 'detective_camp_levels_difficulty_v3';
+  const STORAGE_RANK = 'detective_camp_rank_balanced_v4';
+  const STORAGE_LEVELS = 'detective_camp_levels_balanced_v4';
   const STORAGE_AUDIO = 'detective_camp_audio_v2';
   const LIMIT_MS = 60000;
   const MAX_RANKS = 10;
@@ -1111,9 +1111,9 @@ button:focus-visible, input:focus-visible {
   ];
 
   const difficulties = {
-    easy: { label: '稳健', pairs: 3, cols: 3, duration: 4000, rewards: [4, 4, 4], penalty: 3, floor: -18, path: [0,1,2,5,4,3] },
-    normal: { label: '挑战', pairs: 4, cols: 4, duration: 3000, rewards: [5, 5, 5, 5], penalty: 5, floor: -40, path: [0,1,2,3,7,6,5,4] },
-    hard: { label: '大师', pairs: 6, cols: 4, duration: 2000, rewards: [4, 4, 4, 4, 4, 5], penalty: 10, floor: -60, path: [0,1,2,3,7,11,10,9,8,4] }
+    easy: { label: '稳健', pairs: 3, cols: 3, duration: 4000, rewards: [4, 4, 4], penalty: 2, floor: -12, path: [0,1,2,5,4,3] },
+    normal: { label: '挑战', pairs: 4, cols: 4, duration: 3000, rewards: [5, 5, 5, 5], penalty: 3, floor: -20, path: [0,1,2,3,7,6,5,4] },
+    hard: { label: '大师', pairs: 6, cols: 4, duration: 2000, rewards: [4, 4, 4, 4, 4, 5], penalty: 4, floor: -25, path: [0,1,2,3,7,11,10,9,8,4] }
   };
   function bonusScore(count, misses) {
     const d = difficulties[state.difficulty];
@@ -1616,7 +1616,7 @@ button:focus-visible, input:focus-visible {
           <div class="rule-note">
             ${n === 3 ? '选择难度：难度越高，风险和最高奖励越大。大师关中间两张卡不移动。总分最低 0、最高 100 分。' : '基础关：完成进度最高 <strong>20 分</strong> + 完成后速度奖励最高 <strong>5 分</strong>（限时 60 秒）'}${lvBest && n !== 3 ? `<br>单关最佳参考：<strong>${lvBest.score} 分</strong>（${fmtSec(lvBest.ms)}）` : ''}
           </div>
-          ${n === 3 ? `<fieldset class="rule-note" style="border:1px solid #bfd1c8"><legend>选择附加关难度</legend><label style="display:block;margin:10px 0"><input type="radio" name="difficulty" value="easy"> 稳健：6 张，移动 4 秒；每对 +4，错一次 −3，最高 +12</label><label style="display:block;margin:10px 0"><input type="radio" name="difficulty" value="normal" checked> 挑战：8 张，移动 3 秒；每对 +5，错一次 −5，最高 +20</label><label style="display:block;margin:10px 0"><input type="radio" name="difficulty" value="hard"> 大师：12 张，移动 2 秒；前 5 对各 +4，最后一对 +5，错一次 −10，最高 +25</label></fieldset>` : ''}
+          ${n === 3 ? `<fieldset class="rule-note" style="border:1px solid #bfd1c8"><legend>选择附加关难度</legend><label style="display:block;margin:10px 0"><input type="radio" name="difficulty" value="easy"> 稳健：6 张，移动 4 秒；每对 +4，错一次 −2，范围 −12 至 +12</label><label style="display:block;margin:10px 0"><input type="radio" name="difficulty" value="normal" checked> 挑战：8 张，移动 3 秒；每对 +5，错一次 −3，范围 −20 至 +20</label><label style="display:block;margin:10px 0"><input type="radio" name="difficulty" value="hard"> 大师：12 张，移动 2 秒；前 5 对各 +4，最后一对 +5，错一次 −4，范围 −25 至 +25</label></fieldset>` : ''}
           <button type="button" class="primary block-btn" id="go">开始任务</button>
         </div>
       </section>
